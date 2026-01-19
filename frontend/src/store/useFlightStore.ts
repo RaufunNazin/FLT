@@ -2,14 +2,14 @@ import { create } from "zustand";
 import { INITIAL_FILTERS } from "../utils/filterLogic";
 import { fetchFlightsApi } from "../api/flights";
 import type { FlightStore } from "../types";
-import { RECENT_SEARCHES_KEY } from "../enums";
+import { RECENT_SEARCHES_KEY, SORT_OPTIONS } from "../enums";
 
 export const useFlightStore = create<FlightStore>((set, get) => ({
   rawFlights: [],
   isLoading: false,
   error: null,
   filters: INITIAL_FILTERS,
-  sortOption: "best",
+  sortOption: SORT_OPTIONS.BEST,
   recentSearches: JSON.parse(localStorage.getItem(RECENT_SEARCHES_KEY) || "[]"),
 
   hasSearched: false,

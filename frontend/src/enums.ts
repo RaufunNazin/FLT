@@ -2,7 +2,7 @@ export const FILTERS = {
   PRICE_RANGE: "priceRange",
   STOPS: "stops",
   AIRLINES: "airlines",
-};
+} as const;
 
 export const SORT_OPTIONS = {
   BEST: "best",

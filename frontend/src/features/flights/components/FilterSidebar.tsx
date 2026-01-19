@@ -1,3 +1,4 @@
+import { FILTERS } from "../../../enums";
 import { useFlightStore } from "../../../store/useFlightStore";
 import { useFilteredFlights } from "../hooks/useFilteredFlights";
 
@@ -53,7 +54,7 @@ export const FilterSidebar = () => {
                   const next = active
                     ? filters.stops.filter((s) => s !== stop)
                     : [...filters.stops, stop];
-                  updateFilter("stops", next);
+                  updateFilter(FILTERS.STOPS, next);
                 }}
                 className={`
                   px-3 py-1.5 rounded-md text-xs font-medium border transition
@@ -96,7 +97,7 @@ export const FilterSidebar = () => {
                       const next = active
                         ? filters.airlines.filter((a) => a !== airline)
                         : [...filters.airlines, airline];
-                      updateFilter("airlines", next);
+                      updateFilter(FILTERS.AIRLINES, next);
                     }}
                     className="accent-neutral-700 shrink-0"
                   />

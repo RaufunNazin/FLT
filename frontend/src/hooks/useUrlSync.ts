@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import { useFlightStore } from "../store/useFlightStore";
 import type { SortOption } from "../types";
-import { PARAMS, SORT_OPTIONS } from "../enums";
+import { FILTERS, PARAMS, SORT_OPTIONS } from "../enums";
 
 const isValidSort = (val: string | null): val is SortOption => {
   const validOptions: SortOption[] = [
@@ -14,13 +14,8 @@ const isValidSort = (val: string | null): val is SortOption => {
 };
 
 export const useUrlSync = () => {
-  const {
-    searchFlights,
-    rawFlights,
-    filters,
-    updateFilter,
-    setSortOption,
-  } = useFlightStore();
+  const { searchFlights, rawFlights, filters, updateFilter, setSortOption } =
+    useFlightStore();
 
   const isMounted = useRef(false);
 
@@ -47,13 +42,13 @@ export const useUrlSync = () => {
     }
 
     const stops = p.get(PARAMS.STOPS);
-    if (stops) updateFilter("stops", stops.split(",").map(Number));
+    if (stops) updateFilter(FILTERS.STOPS, stops.split(",").map(Number));
 
     const airlines = p.get(PARAMS.AIRLINES);
-    if (airlines) updateFilter("airlines", airlines.split(","));
+    if (airlines) updateFilter(FILTERS.AIRLINES, airlines.split(","));
 
     const maxPrice = p.get(PARAMS.MAX_PRICE);
-    if (maxPrice) updateFilter("priceRange", [0, parseFloat(maxPrice)]);
+    if (maxPrice) updateFilter(FILTERS.PRICE_RANGE, [0, parseFloat(maxPrice)]);
 
     const sort = p.get(PARAMS.SORT);
     if (isValidSort(sort)) {
